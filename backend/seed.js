@@ -27,93 +27,50 @@ async function seed() {
 
   // 1. Create Admin
   const admin = await User.create({
-    name: 'System Administrator Account',
+    name: 'Aryan Prakash Jadhav',
     email: 'admin@storerating.com',
     password: adminPassword,
-    address: '100 Admin Plaza, Central Headquarters, Metro City',
+    address: 'Pune, Maharashtra',
     role: 'ADMIN',
   });
-  console.log('Created Admin:', admin.email);
+  console.log('Created Admin:', admin.name, `(${admin.email})`);
 
-  // 2. Create Store Owners
-  const owner1 = await User.create({
-    name: 'Apex Retail Owner Account',
+  // 2. Create Store Owner
+  const owner = await User.create({
+    name: 'Atharva Jadhav',
     email: 'owner.apex@storerating.com',
     password: ownerPassword,
-    address: '45 Retail Boulevard, Commercial District, Metro City',
+    address: 'Pune, Maharashtra',
     role: 'STORE_OWNER',
   });
+  console.log('Created Store Owner:', owner.name, `(${owner.email})`);
 
-  const owner2 = await User.create({
-    name: 'Nexus Tech Owner Account',
-    email: 'owner.nexus@storerating.com',
-    password: ownerPassword,
-    address: '88 Innovation Parkway, Tech Park, Silicon Valley',
-    role: 'STORE_OWNER',
-  });
-  console.log('Created Store Owners');
-
-  // 3. Create Customers (Names must be 20-60 chars)
-  const user1 = await User.create({
-    name: 'Johnathan Alexander Doe',
-    email: 'user.john@storerating.com',
+  // 3. Create Customer
+  const customer = await User.create({
+    name: 'Aashish Jadhav',
+    email: 'user.aashish@storerating.com',
     password: userPassword,
-    address: '12 Maple Avenue, Suburban Neighborhood, Metro City',
+    address: 'Pune, Maharashtra',
     role: 'NORMAL_USER',
   });
+  console.log('Created Customer:', customer.name, `(${customer.email})`);
 
-  const user2 = await User.create({
-    name: 'Samantha Elizabeth Smith',
-    email: 'user.samantha@storerating.com',
-    password: userPassword,
-    address: '74 Oak Tree Lane, Lakeside Community, Riverdale',
-    role: 'NORMAL_USER',
+  // 4. Create Store linked to Store Owner
+  const store = await Store.create({
+    name: 'Apex Electronics Store',
+    email: 'contact@apexelectronics.com',
+    address: 'Pune, Maharashtra',
+    ownerId: owner._id,
   });
+  console.log('Created Store:', store.name);
 
-  const user3 = await User.create({
-    name: 'Michael Christopher Brown',
-    email: 'user.michael@storerating.com',
-    password: userPassword,
-    address: '302 Pine Street, Downtown Apartment 4B, Metro City',
-    role: 'NORMAL_USER',
+  // 5. Create Initial Rating
+  await Rating.create({
+    userId: customer._id,
+    storeId: store._id,
+    rating: 5,
   });
-  console.log('Created Customers');
-
-  // 4. Create Stores
-  const store1 = await Store.create({
-    name: 'Apex Superstore Metro Plaza',
-    email: 'contact@apexsuperstore.com',
-    address: '100 Metro Mall Center, 2nd Floor, Downtown Metro City',
-    ownerId: owner1._id,
-  });
-
-  const store2 = await Store.create({
-    name: 'Nexus Electronics & Gadgets',
-    email: 'info@nexuselectronics.com',
-    address: '500 Tech Galleria Suite 12, Innovation Way, Tech Park',
-    ownerId: owner2._id,
-  });
-
-  const store3 = await Store.create({
-    name: 'Green Horizon Organic Market',
-    email: 'hello@greenhorizonmarket.com',
-    address: '210 Farmstead Avenue, Organic Square, Riverdale',
-    ownerId: null,
-  });
-  console.log('Created Stores');
-
-  // 5. Create Ratings
-  const ratingsData = [
-    { userId: user1._id, storeId: store1._id, rating: 5 },
-    { userId: user2._id, storeId: store1._id, rating: 4 },
-    { userId: user3._id, storeId: store1._id, rating: 5 },
-    { userId: user1._id, storeId: store2._id, rating: 3 },
-    { userId: user2._id, storeId: store2._id, rating: 4 },
-    { userId: user1._id, storeId: store3._id, rating: 5 },
-  ];
-
-  await Rating.insertMany(ratingsData);
-  console.log('Seeded ratings successfully.');
+  console.log('Created Rating for Store.');
 
   console.log('Database seeding complete!');
   await mongoose.disconnect();

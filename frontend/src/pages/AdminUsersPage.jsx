@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Users, UserPlus, Search, Filter, RefreshCw, Eye, Star, X, MapPin, Mail, Shield } from 'lucide-react';
+import { Plus, X, Star } from 'lucide-react';
 import api from '../services/api';
 import Badge from '../components/Badge';
 import Pagination from '../components/Pagination';
@@ -87,38 +87,26 @@ export const AdminUsersPage = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 glass-panel rounded-3xl border border-slate-800">
+      {/* Top Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <Users className="w-6 h-6 text-indigo-400" />
-            <span>User Governance & Directory</span>
-          </h1>
-          <p className="text-xs text-slate-400 mt-1">Manage system administrators, store owners, and normal customers</p>
+          <h1 className="text-xl font-bold text-gray-900">Users</h1>
+          <p className="text-xs text-gray-500 mt-0.5">Manage user accounts and roles.</p>
         </div>
 
-        <div className="flex items-center space-x-3">
-          <button
-            onClick={fetchUsers}
-            className="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-xl transition-colors"
-            title="Refresh Table"
-          >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-          </button>
-          <button
-            onClick={() => setIsAddUserOpen(true)}
-            className="flex items-center space-x-2 px-4 py-2.5 gradient-btn text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-600/20"
-          >
-            <UserPlus className="w-4 h-4" />
-            <span>Add New User</span>
-          </button>
-        </div>
+        <button
+          onClick={() => setIsAddUserOpen(true)}
+          className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md text-xs font-medium transition-colors shrink-0"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Add User</span>
+        </button>
       </div>
 
-      {/* Multi-column Filter Bar */}
-      <div className="glass-panel p-4 rounded-2xl border border-slate-800 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+      {/* Filter Toolbar */}
+      <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 mb-1">Filter Name</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Search Name</label>
           <input
             type="text"
             value={nameFilter}
@@ -126,13 +114,13 @@ export const AdminUsersPage = () => {
               setNameFilter(e.target.value);
               setPage(1);
             }}
-            placeholder="Search name..."
-            className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:border-indigo-500"
+            placeholder="Filter by name..."
+            className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 mb-1">Filter Email</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Search Email</label>
           <input
             type="text"
             value={emailFilter}
@@ -140,13 +128,13 @@ export const AdminUsersPage = () => {
               setEmailFilter(e.target.value);
               setPage(1);
             }}
-            placeholder="Search email..."
-            className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:border-indigo-500"
+            placeholder="Filter by email..."
+            className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 mb-1">Filter Address</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Search Address</label>
           <input
             type="text"
             value={addressFilter}
@@ -154,51 +142,51 @@ export const AdminUsersPage = () => {
               setAddressFilter(e.target.value);
               setPage(1);
             }}
-            placeholder="Search address..."
-            className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:border-indigo-500"
+            placeholder="Filter by address..."
+            className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 mb-1">Filter Role</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Role</label>
           <select
             value={roleFilter}
             onChange={(e) => {
               setRoleFilter(e.target.value);
               setPage(1);
             }}
-            className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:border-indigo-500"
+            className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
             <option value="">All Roles</option>
-            <option value="ADMIN">System Admin</option>
-            <option value="STORE_OWNER">Store Owner</option>
-            <option value="NORMAL_USER">Customer</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="STORE_OWNER">STORE_OWNER</option>
+            <option value="NORMAL_USER">NORMAL_USER</option>
           </select>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium">
+        <div className="p-3 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
           {error}
         </div>
       )}
 
       {/* User Table */}
-      <div className="glass-panel rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+      <div className="bg-white border border-gray-200 rounded-lg shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="custom-table">
             <thead>
               <tr>
-                <th onClick={() => handleSort('name')} className="cursor-pointer hover:text-white">
+                <th onClick={() => handleSort('name')} className="cursor-pointer select-none">
                   Name {sortBy === 'name' ? (order === 'asc' ? '↑' : '↓') : ''}
                 </th>
-                <th onClick={() => handleSort('email')} className="cursor-pointer hover:text-white">
+                <th onClick={() => handleSort('email')} className="cursor-pointer select-none">
                   Email {sortBy === 'email' ? (order === 'asc' ? '↑' : '↓') : ''}
                 </th>
-                <th onClick={() => handleSort('address')} className="cursor-pointer hover:text-white">
+                <th onClick={() => handleSort('address')} className="cursor-pointer select-none">
                   Address {sortBy === 'address' ? (order === 'asc' ? '↑' : '↓') : ''}
                 </th>
-                <th onClick={() => handleSort('role')} className="cursor-pointer hover:text-white">
+                <th onClick={() => handleSort('role')} className="cursor-pointer select-none">
                   Role {sortBy === 'role' ? (order === 'asc' ? '↑' : '↓') : ''}
                 </th>
                 <th>Store Rating</th>
@@ -208,46 +196,44 @@ export const AdminUsersPage = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="text-center py-8 text-slate-500 text-xs">
-                    Loading user records...
+                  <td colSpan="6" className="text-center py-8 text-gray-500 text-xs">
+                    Loading users...
                   </td>
                 </tr>
               ) : users.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="text-center py-8 text-slate-500 text-xs">
-                    No users match specified filter conditions.
+                  <td colSpan="6" className="text-center py-8 text-gray-500 text-xs">
+                    No users found matching filters.
                   </td>
                 </tr>
               ) : (
                 users.map((user) => (
-                  <tr key={user.id} className="hover:bg-slate-900/50 transition-colors">
-                    <td className="font-bold text-slate-100">{user.name}</td>
-                    <td className="text-slate-300 font-mono text-xs">{user.email}</td>
-                    <td className="text-slate-400 truncate max-w-xs">{user.address}</td>
+                  <tr key={user.id}>
+                    <td className="font-semibold text-gray-900">{user.name}</td>
+                    <td className="text-gray-600 font-mono text-xs">{user.email}</td>
+                    <td className="text-gray-600 truncate max-w-xs">{user.address}</td>
                     <td>
                       <Badge role={user.role} />
                     </td>
                     <td>
                       {user.role === 'STORE_OWNER' ? (
                         user.storeRating !== null ? (
-                          <div className="flex items-center space-x-1 text-xs font-bold text-amber-400">
-                            <Star className="w-3.5 h-3.5 fill-amber-400" />
-                            <span>{user.storeRating.toFixed(1)}</span>
-                          </div>
+                          <span className="text-xs font-semibold text-gray-900">
+                            ★ {user.storeRating.toFixed(1)}
+                          </span>
                         ) : (
-                          <span className="text-xs text-slate-500">No Ratings</span>
+                          <span className="text-xs text-gray-400">No ratings</span>
                         )
                       ) : (
-                        <span className="text-xs text-slate-600">—</span>
+                        <span className="text-xs text-gray-400">—</span>
                       )}
                     </td>
                     <td className="text-right">
                       <button
                         onClick={() => handleViewUserDetail(user.id)}
-                        className="inline-flex items-center space-x-1 px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 rounded-lg text-xs font-semibold transition-colors"
+                        className="px-2.5 py-1 bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 rounded text-xs font-medium transition-colors"
                       >
-                        <Eye className="w-3 h-3" />
-                        <span>Details</span>
+                        View
                       </button>
                     </td>
                   </tr>
@@ -257,7 +243,7 @@ export const AdminUsersPage = () => {
           </table>
         </div>
 
-        <div className="p-4">
+        <div className="p-4 bg-white">
           <Pagination
             currentPage={pagination.page}
             totalPages={pagination.totalPages}
@@ -277,66 +263,63 @@ export const AdminUsersPage = () => {
 
       {/* View User Detail Modal */}
       {(selectedUserDetail || loadingDetail) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 p-4">
+          <div className="bg-white border border-gray-200 rounded-lg max-w-md w-full p-6 shadow-lg relative">
             <button
               onClick={() => setSelectedUserDetail(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-1 rounded-md hover:bg-gray-100"
             >
               <X className="w-5 h-5" />
             </button>
 
             {loadingDetail ? (
-              <div className="text-center py-8 text-slate-400 text-xs">Loading user info...</div>
+              <div className="text-center py-8 text-gray-500 text-xs">Loading user record...</div>
             ) : (
               <div className="space-y-4">
-                <div className="flex items-center space-x-3">
-                  <div className="p-3 bg-indigo-500/10 text-indigo-400 rounded-2xl border border-indigo-500/20">
-                    <Shield className="w-6 h-6" />
-                  </div>
+                <div className="flex items-center justify-between pb-3 border-b border-gray-200">
                   <div>
-                    <h2 className="text-base font-bold text-white">{selectedUserDetail.name}</h2>
-                    <Badge role={selectedUserDetail.role} />
+                    <h2 className="text-base font-bold text-gray-900">{selectedUserDetail.name}</h2>
+                    <p className="text-xs text-gray-500 font-mono mt-0.5">{selectedUserDetail.email}</p>
                   </div>
+                  <Badge role={selectedUserDetail.role} />
                 </div>
 
-                <div className="space-y-2 text-xs text-slate-300 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
-                  <div className="flex items-center space-x-2">
-                    <Mail className="w-4 h-4 text-slate-500 shrink-0" />
-                    <span>{selectedUserDetail.email}</span>
-                  </div>
-                  <div className="flex items-start space-x-2 pt-1">
-                    <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                <div className="space-y-2 text-xs text-gray-700 bg-gray-50 p-3 rounded-md border border-gray-200">
+                  <div>
+                    <span className="font-semibold text-gray-900">Address: </span>
                     <span>{selectedUserDetail.address}</span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-gray-900">Joined: </span>
+                    <span>{new Date(selectedUserDetail.createdAt).toLocaleDateString()}</span>
                   </div>
                 </div>
 
                 {selectedUserDetail.role === 'STORE_OWNER' && (
                   <div className="pt-2">
-                    <h4 className="text-xs font-bold text-slate-300 mb-2">Owned Stores & Ratings:</h4>
+                    <h4 className="text-xs font-bold text-gray-900 mb-2">Owned Stores & Ratings:</h4>
                     {selectedUserDetail.ownedStores && selectedUserDetail.ownedStores.length > 0 ? (
                       <div className="space-y-2">
                         {selectedUserDetail.ownedStores.map((s) => (
                           <div
                             key={s.id}
-                            className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs"
+                            className="p-3 rounded bg-gray-50 border border-gray-200 flex items-center justify-between text-xs"
                           >
                             <div>
-                              <p className="font-bold text-slate-100">{s.name}</p>
-                              <p className="text-[10px] text-slate-400">{s.address}</p>
+                              <p className="font-semibold text-gray-900">{s.name}</p>
+                              <p className="text-[11px] text-gray-500">{s.address}</p>
                             </div>
                             <div className="text-right">
-                              <div className="flex items-center space-x-1 font-extrabold text-amber-400">
-                                <Star className="w-3.5 h-3.5 fill-amber-400" />
-                                <span>{s.averageRating !== null ? s.averageRating.toFixed(1) : 'N/A'}</span>
+                              <div className="font-bold text-gray-900">
+                                ★ {s.averageRating !== null ? s.averageRating.toFixed(1) : 'N/A'}
                               </div>
-                              <p className="text-[10px] text-slate-500">{s.ratingsCount} ratings</p>
+                              <p className="text-[10px] text-gray-500">{s.ratingsCount} ratings</p>
                             </div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-slate-500 italic">No store currently linked to this owner.</p>
+                      <p className="text-xs text-gray-500">No store linked to this owner.</p>
                     )}
                   </div>
                 )}

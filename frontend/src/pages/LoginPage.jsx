@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Store, Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
+import { Store, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { validateLoginForm } from '../utils/validators';
 
@@ -46,7 +46,6 @@ export const LoginPage = () => {
     setIsSubmitting(false);
 
     if (result.success) {
-      // Redirect based on role
       const userRole = result.user.role;
       if (userRole === 'ADMIN') {
         navigate('/admin');
@@ -64,21 +63,18 @@ export const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-12 relative overflow-hidden">
-      {/* Background Lighting Effect */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="max-w-md w-full glass-card p-8 rounded-3xl relative z-10 border border-slate-800">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12">
+      <div className="max-w-md w-full bg-white p-8 rounded-lg border border-gray-200 shadow-sm">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl gradient-btn flex items-center justify-center mx-auto mb-4 shadow-xl shadow-indigo-500/25">
-            <Store className="w-7 h-7 text-white" />
+          <div className="w-10 h-10 rounded-md bg-indigo-600 flex items-center justify-center mx-auto mb-3 text-white">
+            <Store className="w-5 h-5" />
           </div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">Sign In to Platform</h1>
-          <p className="text-xs text-slate-400 mt-1">Single Portal Access for Customers, Owners & Admins</p>
+          <h1 className="text-xl font-bold text-gray-900">Store Rating Platform</h1>
+          <p className="text-xs text-gray-500 mt-1">Sign in to your account</p>
         </div>
 
         {serverError && (
-          <div className="p-3 rounded-xl mb-6 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium flex items-center space-x-2">
+          <div className="p-3 rounded-md mb-6 bg-red-50 border border-red-200 text-red-700 text-xs flex items-center space-x-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{serverError}</span>
           </div>
@@ -86,75 +82,68 @@ export const LoginPage = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-xs font-semibold text-gray-700 mb-1">
               Email Address
             </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="name@example.com"
-                className="w-full pl-10 pr-3 py-2.5 bg-slate-900/90 border border-slate-800 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
-              />
-            </div>
-            {errors.email && <p className="text-xs text-rose-400 mt-1">{errors.email}</p>}
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="name@example.com"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email}</p>}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-xs font-semibold text-gray-700 mb-1">
               Password
             </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-              <input
-                type="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="••••••••"
-                className="w-full pl-10 pr-3 py-2.5 bg-slate-900/90 border border-slate-800 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
-              />
-            </div>
-            {errors.password && <p className="text-xs text-rose-400 mt-1">{errors.password}</p>}
+            <input
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="••••••••"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            {errors.password && <p className="text-xs text-red-600 mt-1">{errors.password}</p>}
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 px-4 rounded-xl text-sm font-bold text-white gradient-btn shadow-lg shadow-indigo-600/30 flex items-center justify-center space-x-2 disabled:opacity-50 transition-all mt-2"
+            className="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 transition-colors mt-2"
           >
-            <span>{isSubmitting ? 'Authenticating...' : 'Sign In'}</span>
-            <ArrowRight className="w-4 h-4" />
+            {isSubmitting ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
 
-        {/* Demo Account Quick Fill Shortcuts */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80">
-          <p className="text-[11px] font-semibold text-slate-400 mb-2 uppercase tracking-wider text-center">
+        {/* Demo Credentials Shortcuts */}
+        <div className="mt-8 pt-6 border-t border-gray-200">
+          <p className="text-[11px] font-semibold text-gray-500 mb-2 uppercase tracking-wider text-center">
             Demo Credentials Quick Fill
           </p>
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
               onClick={() => handleQuickFill('admin@storerating.com', 'Admin@12345')}
-              className="px-2 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 rounded-lg text-[11px] font-semibold transition-colors truncate"
+              className="px-2 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-200 rounded text-xs font-medium transition-colors"
             >
               Admin
             </button>
             <button
               type="button"
               onClick={() => handleQuickFill('owner.apex@storerating.com', 'Owner@12345')}
-              className="px-2 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/20 rounded-lg text-[11px] font-semibold transition-colors truncate"
+              className="px-2 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-200 rounded text-xs font-medium transition-colors"
             >
               Store Owner
             </button>
             <button
               type="button"
-              onClick={() => handleQuickFill('user.john@storerating.com', 'User@12345')}
-              className="px-2 py-1.5 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 rounded-lg text-[11px] font-semibold transition-colors truncate"
+              onClick={() => handleQuickFill('user.aashish@storerating.com', 'User@12345')}
+              className="px-2 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-200 rounded text-xs font-medium transition-colors"
             >
               Customer
             </button>
@@ -162,10 +151,10 @@ export const LoginPage = () => {
         </div>
 
         <div className="mt-6 text-center">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-gray-500">
             Don't have an account?{' '}
-            <Link to="/signup" className="text-indigo-400 font-bold hover:underline">
-              Create Customer Account
+            <Link to="/signup" className="text-indigo-600 font-semibold hover:underline">
+              Create an account
             </Link>
           </p>
         </div>

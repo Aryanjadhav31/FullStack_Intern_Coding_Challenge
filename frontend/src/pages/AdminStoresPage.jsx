@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Store, ShoppingBag, Search, Filter, RefreshCw, Star, MapPin, Mail, UserCheck } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import api from '../services/api';
 import Pagination from '../components/Pagination';
 import AdminAddStoreModal from '../components/AdminAddStoreModal';
@@ -68,38 +68,26 @@ export const AdminStoresPage = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 glass-panel rounded-3xl border border-slate-800">
+      {/* Top Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-200">
         <div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <ShoppingBag className="w-6 h-6 text-emerald-400" />
-            <span>Store Registry & Rating Oversight</span>
-          </h1>
-          <p className="text-xs text-slate-400 mt-1">Manage registered retail stores, overall ratings, and owner assignments</p>
+          <h1 className="text-xl font-bold text-gray-900">Stores</h1>
+          <p className="text-xs text-gray-500 mt-0.5">Manage registered stores and assigned owners.</p>
         </div>
 
-        <div className="flex items-center space-x-3">
-          <button
-            onClick={fetchStores}
-            className="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-xl transition-colors"
-            title="Refresh Table"
-          >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-          </button>
-          <button
-            onClick={() => setIsAddStoreOpen(true)}
-            className="flex items-center space-x-2 px-4 py-2.5 gradient-btn text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-600/20"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Add New Store</span>
-          </button>
-        </div>
+        <button
+          onClick={() => setIsAddStoreOpen(true)}
+          className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md text-xs font-medium transition-colors shrink-0"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Add Store</span>
+        </button>
       </div>
 
-      {/* Multi-column Filter Bar */}
-      <div className="glass-panel p-4 rounded-2xl border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {/* Filter Toolbar */}
+      <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-xs grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 mb-1">Filter Name</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Search Name</label>
           <input
             type="text"
             value={nameFilter}
@@ -107,13 +95,13 @@ export const AdminStoresPage = () => {
               setNameFilter(e.target.value);
               setPage(1);
             }}
-            placeholder="Search store name..."
-            className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:border-indigo-500"
+            placeholder="Filter store name..."
+            className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 mb-1">Filter Email</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Search Email</label>
           <input
             type="text"
             value={emailFilter}
@@ -121,13 +109,13 @@ export const AdminStoresPage = () => {
               setEmailFilter(e.target.value);
               setPage(1);
             }}
-            placeholder="Search store email..."
-            className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:border-indigo-500"
+            placeholder="Filter store email..."
+            className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-400 mb-1">Filter Address</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Search Address</label>
           <input
             type="text"
             value={addressFilter}
@@ -135,79 +123,75 @@ export const AdminStoresPage = () => {
               setAddressFilter(e.target.value);
               setPage(1);
             }}
-            placeholder="Search store address..."
-            className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:border-indigo-500"
+            placeholder="Filter store address..."
+            className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium">
+        <div className="p-3 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
           {error}
         </div>
       )}
 
       {/* Store Table */}
-      <div className="glass-panel rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+      <div className="bg-white border border-gray-200 rounded-lg shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="custom-table">
             <thead>
               <tr>
-                <th onClick={() => handleSort('name')} className="cursor-pointer hover:text-white">
+                <th onClick={() => handleSort('name')} className="cursor-pointer select-none">
                   Store Name {sortBy === 'name' ? (order === 'asc' ? '↑' : '↓') : ''}
                 </th>
-                <th onClick={() => handleSort('email')} className="cursor-pointer hover:text-white">
-                  Official Email {sortBy === 'email' ? (order === 'asc' ? '↑' : '↓') : ''}
+                <th onClick={() => handleSort('email')} className="cursor-pointer select-none">
+                  Email {sortBy === 'email' ? (order === 'asc' ? '↑' : '↓') : ''}
                 </th>
-                <th onClick={() => handleSort('address')} className="cursor-pointer hover:text-white">
+                <th onClick={() => handleSort('address')} className="cursor-pointer select-none">
                   Address {sortBy === 'address' ? (order === 'asc' ? '↑' : '↓') : ''}
                 </th>
-                <th onClick={() => handleSort('overallRating')} className="cursor-pointer hover:text-white">
-                  Overall Rating {sortBy === 'overallRating' ? (order === 'asc' ? '↑' : '↓') : ''}
+                <th onClick={() => handleSort('overallRating')} className="cursor-pointer select-none">
+                  Average Rating {sortBy === 'overallRating' ? (order === 'asc' ? '↑' : '↓') : ''}
                 </th>
-                <th>Linked Store Owner</th>
+                <th>Owner</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="text-center py-8 text-slate-500 text-xs">
-                    Loading store records...
+                  <td colSpan="5" className="text-center py-8 text-gray-500 text-xs">
+                    Loading stores...
                   </td>
                 </tr>
               ) : stores.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="text-center py-8 text-slate-500 text-xs">
-                    No stores match specified filter conditions.
+                  <td colSpan="5" className="text-center py-8 text-gray-500 text-xs">
+                    No stores found matching filters.
                   </td>
                 </tr>
               ) : (
                 stores.map((store) => (
-                  <tr key={store.id} className="hover:bg-slate-900/50 transition-colors">
-                    <td className="font-bold text-slate-100">{store.name}</td>
-                    <td className="text-slate-300 font-mono text-xs">{store.email}</td>
-                    <td className="text-slate-400 truncate max-w-xs">{store.address}</td>
+                  <tr key={store.id}>
+                    <td className="font-semibold text-gray-900">{store.name}</td>
+                    <td className="text-gray-600 font-mono text-xs">{store.email}</td>
+                    <td className="text-gray-600 truncate max-w-xs">{store.address}</td>
                     <td>
                       {store.overallRating !== null ? (
-                        <div className="flex items-center space-x-1 font-extrabold text-amber-400">
-                          <Star className="w-3.5 h-3.5 fill-amber-400" />
-                          <span>{store.overallRating.toFixed(1)}</span>
-                          <span className="text-[10px] text-slate-500 font-normal">
-                            ({store.totalRatingsCount})
-                          </span>
-                        </div>
+                        <span className="text-xs font-semibold text-gray-900">
+                          ★ {store.overallRating.toFixed(1)} <span className="text-gray-400 font-normal">({store.totalRatingsCount})</span>
+                        </span>
                       ) : (
-                        <span className="text-xs text-slate-500 italic">No Ratings</span>
+                        <span className="text-xs text-gray-400">No ratings</span>
                       )}
                     </td>
                     <td>
                       {store.owner ? (
                         <div className="text-xs">
-                          <p className="font-bold text-indigo-300">{store.owner.name}</p>
-                          <p className="text-[10px] text-slate-400 font-mono">{store.owner.email}</p>
+                          <p className="font-semibold text-gray-900">{store.owner.name}</p>
+                          <p className="text-[11px] text-gray-500 font-mono">{store.owner.email}</p>
                         </div>
                       ) : (
-                        <span className="text-xs text-slate-600 italic">Unassigned</span>
+                        <span className="text-xs text-gray-400">Unassigned</span>
                       )}
                     </td>
                   </tr>
@@ -217,7 +201,7 @@ export const AdminStoresPage = () => {
           </table>
         </div>
 
-        <div className="p-4">
+        <div className="p-4 bg-white">
           <Pagination
             currentPage={pagination.page}
             totalPages={pagination.totalPages}

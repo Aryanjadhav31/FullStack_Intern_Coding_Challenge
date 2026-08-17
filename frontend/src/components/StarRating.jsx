@@ -32,15 +32,15 @@ export const StarRating = ({
               onMouseEnter={() => !readOnly && setHoverValue(starIndex)}
               onMouseLeave={() => !readOnly && setHoverValue(0)}
               className={`${
-                readOnly ? 'cursor-default' : 'cursor-pointer hover:scale-110'
-              } transition-all duration-150 p-0.5 focus:outline-none`}
-              title={`${starIndex} Star${starIndex > 1 ? 's' : ''}`}
+                readOnly ? 'cursor-default' : 'cursor-pointer hover:opacity-80'
+              } p-0.5 focus:outline-none`}
+              title={`Rate ${starIndex} out of 5 stars`}
             >
               <Star
                 className={`${starSizes[size] || starSizes.md} ${
                   isFilled
-                    ? 'fill-amber-400 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]'
-                    : 'fill-slate-800 text-slate-600'
+                    ? 'fill-amber-400 text-amber-400'
+                    : 'fill-gray-100 text-gray-300'
                 } transition-colors`}
               />
             </button>
@@ -48,7 +48,7 @@ export const StarRating = ({
         })}
       </div>
       {showLabel && (
-        <span className="text-xs font-semibold text-slate-300 ml-1">
+        <span className="text-xs font-medium text-gray-600 ml-1">
           {value ? value.toFixed(1) : 'Not rated'}
         </span>
       )}

@@ -4,8 +4,8 @@ const PASSWORD_REGEX = /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>]).{8,16}$/;
 export const validateSignupForm = ({ name, email, password, address }) => {
   const errors = {};
 
-  if (!name || name.trim().length < 20) {
-    errors.name = 'Name must be at least 20 characters long';
+  if (!name || name.trim().length < 2) {
+    errors.name = 'Name must be at least 2 characters long';
   } else if (name.trim().length > 60) {
     errors.name = 'Name cannot exceed 60 characters';
   }
