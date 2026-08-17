@@ -69,7 +69,7 @@ export const LoginPage = () => {
           <div className="w-10 h-10 rounded-md bg-indigo-600 flex items-center justify-center mx-auto mb-3 text-white">
             <Store className="w-5 h-5" />
           </div>
-          <h1 className="text-xl font-bold text-gray-900">Store Rating Platform</h1>
+          <h1 className="text-xl font-bold text-gray-900">Roxiler rating</h1>
           <p className="text-xs text-gray-500 mt-1">Sign in to your account</p>
         </div>
 

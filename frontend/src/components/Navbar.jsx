@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Badge from './Badge';
+import Logo from './Logo';
 import UpdatePasswordModal from './UpdatePasswordModal';
 
 export const Navbar = () => {
@@ -32,13 +33,11 @@ export const Navbar = () => {
       <nav className="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Logo & Platform Name */}
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-md bg-indigo-600 flex items-center justify-center text-white">
-                <Store className="w-4 h-4" />
-              </div>
+            {/* Logo & Application Name */}
+            <div className="flex items-center space-x-2.5">
+              <Logo size="sm" />
               <Link to="/" className="text-base font-bold text-gray-900 tracking-tight">
-                Store Rating Platform
+                Roxiler Services
               </Link>
             </div>
 

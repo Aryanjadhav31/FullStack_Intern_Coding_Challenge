@@ -27,7 +27,7 @@ const RootRedirect = () => {
 
 export const App = () => {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AuthProvider>
         <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col font-sans">
           <Navbar />
